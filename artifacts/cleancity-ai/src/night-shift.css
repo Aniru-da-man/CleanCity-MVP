@@ -1,0 +1,100 @@
+.dark:root {
+  --background: 155 31% 10%;
+  --foreground: 102 35% 95%;
+  --card: 153 26% 15%;
+  --card-foreground: var(--foreground);
+  --card-border: 149 20% 30%;
+  --popover: 153 25% 17%;
+  --popover-foreground: var(--foreground);
+  --popover-border: var(--card-border);
+  --primary: 86 62% 75%;
+  --primary-foreground: 150 36% 11%;
+  --secondary: 152 24% 22%;
+  --secondary-foreground: var(--foreground);
+  --muted: 152 22% 21%;
+  --muted-foreground: 132 13% 76%;
+  --accent: 152 43% 61%;
+  --accent-foreground: var(--primary-foreground);
+  --border: var(--card-border);
+  --input: var(--card-border);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--accent);
+  --chart-3: 171 34% 55%;
+  --sidebar: 155 33% 11%;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-ring: var(--ring);
+}
+.night-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 85% 6%, hsl(var(--accent) / .14), transparent 44%),
+    repeating-radial-gradient(ellipse at 95% 0%, transparent 0 32px, hsl(var(--accent) / .07) 33px 34px);
+}
+.dark .night-public .glass-panel, .dark .night-workspace .glass-panel {
+  background: hsl(var(--card) / .94);
+  border-color: hsl(var(--border));
+}
+.night-panel {
+  border: 1px solid hsl(var(--border));
+  background: linear-gradient(145deg, hsl(var(--secondary)), hsl(var(--card)) 72%);
+  box-shadow: 0 3px 0 #0a26152b, 0 12px 28px #0a261522;
+}
+.dark .night-panel { box-shadow: 0 4px 0 #081b13, 0 15px 32px #06140d85; }
+.night-dashboard-header { background: radial-gradient(ellipse at top right, hsl(var(--accent) / .15), transparent 56%), hsl(var(--card)); }
+.night-title-accent { color: #23754b; }
+.dark .night-title-accent { color: #a6dfba; }
+.night-action {
+  color: #14291e;
+  background: linear-gradient(#e1f5bf, #b0d789);
+  box-shadow: 0 3px 0 #567d4c, 0 8px 14px #081a135c;
+}
+.night-action:hover { background: #d3edaf; }
+.night-icon {
+  color: #10291e;
+  background: linear-gradient(145deg, #e0f3c6, var(--night-tile, #a0dbb9) 65%, #719e7b);
+  border: 1px solid #cbe9b58c;
+  box-shadow: inset 0 1px 2px #fff7, 0 3px 0 #31583e, 0 6px 10px #091a1360;
+}
+.night-icon-moss { --night-tile: #b3cd82; }
+.night-icon-jade { --night-tile: #69bba5; }
+.night-icon-mint { --night-tile: #abe0bb; }
+.night-icon-fern { --night-tile: #8db493; }
+.night-scene { border-radius: 1rem; }
+.night-scene svg.block { background: radial-gradient(ellipse at 50% 80%, #3c6b4a, #203d34 76%); }
+.night-map-block { filter: drop-shadow(0 4px 0 #123427); }
+.night-scene-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: .6rem;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-size: .8rem;
+  cursor: pointer;
+}
+.night-scene-control:hover { background: hsl(var(--muted)); }
+.night-motion-button { position: absolute; right: .75rem; top: .75rem; }
+.night-truck { offset-anchor: center; animation: night-drive 9s linear infinite; }
+.night-waves { animation: night-tide 5s ease-in-out infinite alternate; }
+.night-litter { animation: night-litter 9s step-end infinite; }
+.night-clean { animation: night-clean 9s step-end infinite; }
+.night-clean { opacity: 0; }
+.night-scene[data-paused="true"] :is(.night-truck, .night-waves, .night-litter, .night-clean) { animation-play-state: paused; }
+@keyframes night-drive { 76%, 100% { offset-distance: 100%; } }
+@keyframes night-tide { to { transform: translate(8px, 3px); opacity: .62; } }
+@keyframes night-litter { 85%, 100% { opacity: 0; } }
+@keyframes night-clean { 85%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .night-scene :is(.night-truck, .night-waves, .night-litter, .night-clean) { animation: none; }
+  .night-motion-button { display: none; }
+}

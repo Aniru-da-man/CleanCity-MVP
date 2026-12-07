@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { useGetDashboardSummary } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CollectionScene } from "@/components/layout/CollectionScene";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -88,7 +89,7 @@ export function Dashboard() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 p-5 sm:p-6 md:p-8 animate-in fade-in duration-500">
-      <header className="flex flex-col gap-5 border-b border-white/8 pb-7 sm:flex-row sm:items-end sm:justify-between">
+      <header className="night-panel night-dashboard-header flex flex-col gap-5 rounded-2xl p-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-primary">
             Bengaluru · Command overview
@@ -102,7 +103,7 @@ export function Dashboard() {
         </div>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <span className={cn("h-2 w-2 rounded-full", urbanStatus.dot)} />
-          Live city data
+          {isLoading ? "Loading city data" : data ? "City data" : "Sample overview"}
         </div>
       </header>
 
@@ -112,7 +113,7 @@ export function Dashboard() {
           value={dashboardData.totalIncidents}
           note="Reported across the city"
           icon={AlertTriangle}
-          iconClass="text-amber-400"
+          iconClass="night-icon-moss"
           isLoading={isLoading}
         />
         <MetricCard
@@ -120,7 +121,7 @@ export function Dashboard() {
           value={dashboardData.activeAlerts}
           note="Open or in progress"
           icon={Activity}
-          iconClass="text-rose-400"
+          iconClass="night-icon-jade"
           isLoading={isLoading}
           href="/incidents"
         />
@@ -129,7 +130,7 @@ export function Dashboard() {
           value={dashboardData.resolvedToday}
           note={`${resolutionRate}% of today's reported volume`}
           icon={CheckCircle2}
-          iconClass="text-emerald-400"
+          iconClass="night-icon-mint"
           isLoading={isLoading}
           href="/incidents"
         />
@@ -138,14 +139,14 @@ export function Dashboard() {
           value={dashboardData.avgAqi}
           note="Citywide air quality index"
           icon={Wind}
-          iconClass={urbanStatus.color}
+          iconClass="night-icon-fern"
           isLoading={isLoading}
           href="/environmental"
         />
       </section>
 
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-[1.45fr_0.85fr]">
-        <div className="rounded-2xl border border-white/8 bg-[#0c1322] p-5 sm:p-6">
+        <div className="rounded-2xl border border-white/8 bg-card p-5 sm:p-6">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold text-foreground">Issue activity</h2>
@@ -170,7 +171,7 @@ export function Dashboard() {
                 {dashboardData.weeklyTrend.map((day, index) => (
                   <div key={day.label} className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
                     <div className="relative flex h-full w-full items-end justify-center">
-                      <span className="pointer-events-none absolute -top-5 rounded bg-[#182235] px-1.5 py-0.5 text-[10px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="pointer-events-none absolute -top-5 rounded bg-popover px-1.5 py-0.5 text-[10px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100">
                         {day.value}
                       </span>
                       <div
@@ -195,13 +196,13 @@ export function Dashboard() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/8 bg-[#0c1322] p-5 sm:p-6">
+        <div className="rounded-2xl border border-white/8 bg-card p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="text-base font-semibold text-foreground">Urban health</h2>
             <p className="mt-1 text-sm text-muted-foreground">Current cleanliness outlook</p>
           </div>
 
-          <div className="rounded-xl border border-white/8 bg-[#101a2b] p-5">
+          <div className="rounded-xl border border-white/8 bg-muted p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <div className={cn("mb-1 flex items-center gap-2 text-lg font-semibold", urbanStatus.color)}>
@@ -249,7 +250,7 @@ export function Dashboard() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-white/8 bg-[#0c1322]">
+      <section className="rounded-2xl border border-white/8 bg-card">
         <div className="flex items-center justify-between gap-4 border-b border-white/8 px-5 py-5 sm:px-6">
           <div>
             <h2 className="text-base font-semibold text-foreground">High-priority issues</h2>
@@ -306,6 +307,7 @@ export function Dashboard() {
           ))}
         </div>
       </section>
+      <CollectionScene interactive />
     </div>
   );
 }
@@ -325,7 +327,7 @@ function MetricCard({ label, value, note, icon: Icon, iconClass, isLoading, href
     <>
       <div className="mb-5 flex items-center justify-between gap-3">
         <span className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
-        <Icon className={cn("h-4 w-4", iconClass)} />
+        <span className={cn("night-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", iconClass)} aria-hidden="true"><Icon className="h-4 w-4" /></span>
       </div>
       {isLoading ? (
         <Skeleton className="h-10 w-20 bg-white/10" />
@@ -340,12 +342,12 @@ function MetricCard({ label, value, note, icon: Icon, iconClass, isLoading, href
     return (
       <Link
         href={href}
-        className="group rounded-2xl border border-white/8 bg-[#0c1322] p-5 transition-colors hover:border-primary/30 hover:bg-[#0e1728]"
+        className="night-panel group rounded-2xl p-5 transition-colors hover:border-primary/50"
       >
         {content}
       </Link>
     );
   }
 
-  return <div className="rounded-2xl border border-white/8 bg-[#0c1322] p-5">{content}</div>;
+  return <div className="night-panel rounded-2xl p-5">{content}</div>;
 }

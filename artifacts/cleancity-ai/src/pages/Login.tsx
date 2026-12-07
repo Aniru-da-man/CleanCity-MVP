@@ -51,14 +51,14 @@ export function Login() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050814] text-slate-50 px-4 py-8 sm:px-6">
+    <main className="min-h-screen bg-background text-slate-50 px-4 py-8 sm:px-6">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-center justify-center">
-        <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[#0b1222]/90 shadow-2xl shadow-cyan-950/20 lg:grid-cols-[0.9fr_1.1fr]">
-          <section className="hidden border-r border-white/10 bg-gradient-to-br from-cyan-500/10 via-transparent to-emerald-500/10 p-10 lg:flex lg:flex-col lg:justify-between">
+        <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-card/95 shadow-2xl shadow-black/30 lg:grid-cols-[0.9fr_1.1fr]">
+          <section className="hidden border-r border-white/10 bg-gradient-to-br from-primary/10 via-transparent to-emerald-500/10 p-10 lg:flex lg:flex-col lg:justify-between">
             <div>
               <Link href="/" className="inline-flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent">
-                  <Leaf className="h-5 w-5 text-white" />
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl night-icon">
+                  <Leaf className="h-5 w-5" />
                 </span>
                 <span className="text-lg font-bold tracking-tight">CleanCity AI</span>
               </Link>

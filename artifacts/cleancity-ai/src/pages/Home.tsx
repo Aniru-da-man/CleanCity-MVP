@@ -1,48 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Leaf, Activity, Cctv, Wind, ChevronRight, ShieldCheck, Map as MapIcon, BarChart3, TrendingUp, TrendingDown, Bot, Trophy, ArrowRight, Zap, Globe, Users, CheckCircle } from "lucide-react";
+import { Leaf, Activity, Cctv, Wind, ShieldCheck, Map as MapIcon, BarChart3, TrendingUp, Trophy, ArrowRight, Zap, Globe, Users, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import 'leaflet/dist/leaflet.css';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import L from 'leaflet';
-
-// Fix leaflet default icon paths
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
-
-const makePinIcon = (color: string, pulse = false) =>
-  L.divIcon({
-    className: '',
-    html: `<div style="position:relative;width:22px;height:22px;">
-      ${pulse ? `<div style="position:absolute;inset:0;border-radius:50%;background:${color};opacity:0.4;animation:ping 1.4s cubic-bezier(0,0,0.2,1) infinite;"></div>` : ''}
-      <div style="position:absolute;inset:3px;border-radius:50%;background:${color};border:2px solid rgba(255,255,255,0.7);box-shadow:0 0 8px ${color};"></div>
-    </div>`,
-    iconSize: [22, 22],
-    iconAnchor: [11, 11],
-    popupAnchor: [0, -12],
-  });
-
-const heroMapMarkers = [
-  { lat: 13.0300, lng: 77.5200, color: "#ef4444", label: "Peenya Spill", type: "Critical", pulse: true },
-  { lat: 12.9763, lng: 77.5929, color: "#f59e0b", label: "Cubbon Park", type: "High", pulse: true },
-  { lat: 12.9352, lng: 77.6245, color: "#06b6d4", label: "Koramangala Sensor", type: "Sensor", pulse: false },
-  { lat: 12.9698, lng: 77.7500, color: "#10b981", label: "Whitefield Sensor", type: "Sensor", pulse: false },
-  { lat: 12.9102, lng: 77.5847, color: "#f59e0b", label: "JP Nagar", type: "High", pulse: false },
-  { lat: 13.1005, lng: 77.5963, color: "#06b6d4", label: "Yelahanka Sensor", type: "Sensor", pulse: false },
-  { lat: 13.0358, lng: 77.5970, color: "#a78bfa", label: "Hebbal", type: "Monitor", pulse: false },
-  { lat: 12.8456, lng: 77.6603, color: "#ef4444", label: "Electronic City", type: "Critical", pulse: false },
-];
-
-const heroDetections = [
-  { cam: "CAM-03", label: "Hazardous Spill", loc: "Peenya Industrial Area", conf: 88, severity: "critical", time: "8m ago", color: "text-red-400 bg-red-500/10" },
-  { cam: "CAM-01", label: "Illegal Dumping", loc: "Vidhana Soudha Gate", conf: 94, severity: "high", time: "12m ago", color: "text-amber-400 bg-amber-500/10" },
-  { cam: "CAM-07", label: "Illegal Dumping", loc: "Cubbon Park North", conf: 92, severity: "high", time: "18m ago", color: "text-amber-400 bg-amber-500/10" },
-  { cam: "CAM-12", label: "Graffiti", loc: "Majestic Metro Station", conf: 97, severity: "low", time: "25m ago", color: "text-emerald-400 bg-emerald-500/10" },
-];
+import { CollectionScene } from "@/components/layout/CollectionScene";
 
 const impactStats = [
   { label: "Incidents Resolved", value: "1,842", sub: "across 198 BBMP wards", trend: "+12% this month", up: true },
@@ -94,22 +54,16 @@ const solutionCards = [
 
 export function Home() {
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-50 overflow-hidden font-sans selection:bg-primary/30">
+    <div className="night-public relative isolate min-h-screen bg-background text-slate-50 overflow-hidden font-sans selection:bg-primary/30">
       {/* Dynamic Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[150px]" />
-        <div className="absolute top-[40%] right-[-10%] w-[30%] h-[40%] rounded-full bg-accent/10 blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[20%] w-[50%] h-[30%] rounded-full bg-violet-500/10 blur-[150px]" />
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CgkJPHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPgoJCTxwYXRoIGQ9Ik0wIDM5LTVsNDAgLjVMNDAgNDAuNWgtNDB6TTM5LjUgMGwuNSA0MGguNWwtLjUtNDB6IiBmaWxsPSJyZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDMpIi8+Cgk8L3N2Zz4=')] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
-      </div>
+      <div className="night-backdrop" aria-hidden="true" />
 
-      {/* Navigation */}
       <nav className="relative z-50 flex items-center justify-between px-6 md:px-12 py-6 border-b border-white/5 glass-panel">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center glow-cyan">
-            <Leaf className="w-5 h-5 text-white" />
+          <div className="w-8 h-8 rounded-lg night-icon flex items-center justify-center">
+            <Leaf className="w-5 h-5" />
           </div>
-          <span className="font-bold text-xl tracking-tight text-white glow-text-cyan">CleanCity AI</span>
+          <span className="font-bold text-xl tracking-tight text-foreground">CleanCity AI</span>
         </div>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
           <a href="#platform" className="hover:text-white transition-colors">Platform</a>
@@ -120,7 +74,7 @@ export function Home() {
           <Link href="/dashboard" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
             Sign In
           </Link>
-          <Link href="/dashboard" className="px-5 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]">
+          <Link href="/dashboard" className="px-5 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all night-action">
             Deploy Now
           </Link>
         </div>
@@ -128,228 +82,22 @@ export function Home() {
 
       <main className="relative z-10">
         {/* Hero Section */}
-        <section className="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-8"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            System Version 4.0 Now Live — Bengaluru, Karnataka
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 mb-8 max-w-4xl"
-          >
-            The Operating System for <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent glow-text-cyan">Smart Cities</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-slate-400 max-w-2xl mb-12"
-          >
-            Real-time environmental intelligence, predictive maintenance, and AI-powered public safety command center. Turn your urban data into decisive action.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center gap-4"
-          >
-            <Link href="/dashboard" className="px-8 py-4 rounded-full bg-white text-black font-bold hover:bg-slate-200 transition-colors flex items-center gap-2 text-lg w-full sm:w-auto justify-center shadow-xl">
-              Access Mission Control
-              <ChevronRight className="w-5 h-5" />
-            </Link>
-            <a href="#platform" className="px-8 py-4 rounded-full glass-panel font-medium hover:bg-white/10 transition-colors w-full sm:w-auto justify-center text-center">
-              Explore Capabilities
-            </a>
-          </motion.div>
-
-          {/* Hero Visual */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="mt-20 w-full max-w-5xl relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050814] via-transparent to-transparent z-10 pointer-events-none" />
-            <div className="glass-panel rounded-xl border border-white/10 overflow-hidden relative shadow-2xl">
-              <div className="h-12 bg-white/5 border-b border-white/10 flex items-center px-4 gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                <span className="ml-3 text-xs text-slate-500 font-mono">CleanCity AI — Command Dashboard — Bengaluru, Karnataka</span>
-              </div>
-              <div className="bg-[#080d1a] p-5 relative" style={{ minHeight: '460px' }}>
-                <div className="grid grid-cols-3 gap-5 h-full" style={{ minHeight: '420px' }}>
-                  {/* Left column — KPI cards + Map */}
-                  <div className="col-span-2 flex flex-col gap-4" style={{ minHeight: '420px' }}>
-                    {/* KPI row */}
-                    <div className="flex gap-4">
-                      <div className="flex-1 bg-[#0e1525] border border-white/10 p-4 rounded-xl flex flex-col gap-2">
-                        <span className="text-slate-400 text-xs font-mono uppercase tracking-wider">Air Quality (AQI)</span>
-                        <div className="text-3xl font-bold text-cyan-400">87 <span className="text-sm font-normal text-slate-400">Moderate</span></div>
-                        <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden mt-1">
-                          <div className="h-full bg-cyan-400 w-[58%]" />
-                        </div>
-                        <span className="text-[11px] text-slate-400">Peenya: 105 · Bannerghatta: 62</span>
-                      </div>
-                      <div className="flex-1 bg-[#0e1525] border border-white/10 p-4 rounded-xl flex flex-col gap-2">
-                        <span className="text-slate-400 text-xs font-mono uppercase tracking-wider">Active Incidents</span>
-                        <div className="text-3xl font-bold text-accent">8</div>
-                        <div className="flex items-center gap-1 text-xs text-emerald-400">
-                          <TrendingDown className="w-3 h-3" />
-                          <span>2 resolved today</span>
-                        </div>
-                        <span className="text-[11px] text-slate-400">3 critical · 3 open · 2 resolved</span>
-                      </div>
-                    </div>
-
-                    {/* Real Leaflet Map */}
-                    <div className="bg-[#0e1525] border border-white/10 rounded-xl flex flex-col flex-1 overflow-hidden">
-                      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 shrink-0">
-                        <span className="text-slate-300 text-xs font-mono uppercase tracking-wider font-semibold">City Map Overview — Bengaluru</span>
-                        <div className="flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
-                          <span className="text-[11px] text-emerald-400 font-mono font-semibold">LIVE · 198 BBMP Wards</span>
-                        </div>
-                      </div>
-                      <div className="flex-1 relative" style={{ minHeight: '220px' }}>
-                        {/* CSS for ping animation inside Leaflet DivIcons */}
-                        <style>{`
-                          @keyframes ping { 75%,100%{transform:scale(2);opacity:0} }
-                          .leaflet-container { background: #0e1525 !important; }
-                          .leaflet-tile { filter: brightness(0.85) saturate(1.1); }
-                          .leaflet-control-zoom a { background:#0e1525 !important; color:#94a3b8 !important; border-color:#334155 !important; }
-                          .leaflet-control-zoom a:hover { background:#1e293b !important; color:#e2e8f0 !important; }
-                          .leaflet-popup-content-wrapper { background:#0e1525 !important; border:1px solid rgba(255,255,255,0.12) !important; color:#e2e8f0 !important; border-radius:8px !important; box-shadow:0 8px 32px rgba(0,0,0,0.5) !important; }
-                          .leaflet-popup-tip { background:#0e1525 !important; }
-                          .leaflet-popup-content { margin:10px 14px !important; font-size:12px !important; }
-                          .leaflet-attribution-flag { display:none !important; }
-                        `}</style>
-                        <MapContainer
-                          center={[12.9716, 77.5946]}
-                          zoom={11}
-                          zoomControl={false}
-                          scrollWheelZoom={false}
-                          dragging={false}
-                          doubleClickZoom={false}
-                          attributionControl={false}
-                          style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}
-                        >
-                          <TileLayer
-                            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                          />
-                          {heroMapMarkers.map((m, i) => (
-                            <Marker key={i} position={[m.lat, m.lng]} icon={makePinIcon(m.color, m.pulse)}>
-                              <Popup>
-                                <div className="text-xs">
-                                  <div className="font-semibold text-slate-100">{m.label}</div>
-                                  <div style={{ color: m.color }} className="text-[11px] mt-0.5">{m.type}</div>
-                                </div>
-                              </Popup>
-                            </Marker>
-                          ))}
-                        </MapContainer>
-                        {/* Legend overlay */}
-                        <div className="absolute bottom-3 left-3 z-[999] flex gap-3 text-[11px] text-slate-300 bg-[#0e1525]/90 border border-white/10 rounded-lg px-3 py-2 pointer-events-none">
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" />Critical</span>
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block" />High</span>
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block" />Sensor</span>
-                          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-violet-400 inline-block" />Monitor</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right column */}
-                  <div className="flex flex-col gap-4">
-                    {/* AI Detections */}
-                    <div className="bg-[#0e1525] border border-white/10 rounded-xl p-4 flex flex-col gap-3 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-300 text-xs font-mono uppercase tracking-wider font-semibold">AI Detections</span>
-                        <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1 font-semibold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" />
-                          196 today
-                        </span>
-                      </div>
-                      <div className="space-y-2 flex-1 overflow-hidden">
-                        {heroDetections.map((d, i) => (
-                          <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white/[0.04] border border-white/8">
-                            <div className={cn("w-7 h-7 rounded-lg flex items-center justify-center shrink-0", d.color)}>
-                              <Cctv className="w-3.5 h-3.5" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-[11px] font-semibold text-slate-100 truncate">{d.label}</div>
-                              <div className="text-[10px] text-slate-400 truncate">{d.loc}</div>
-                              <div className="flex items-center gap-1 mt-1">
-                                <div className="h-1 rounded-full bg-white/10 flex-1 overflow-hidden">
-                                  <div className="h-full bg-cyan-400" style={{ width: `${d.conf}%` }} />
-                                </div>
-                                <span className="text-[10px] text-slate-300 shrink-0 font-medium">{d.conf}%</span>
-                              </div>
-                            </div>
-                            <span className="text-[10px] text-slate-500 shrink-0">{d.time}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* ARIA Copilot */}
-                    <div className="bg-[#0e1525] border border-cyan-500/30 rounded-xl p-4 flex flex-col gap-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-cyan-500/15 flex items-center justify-center">
-                          <Bot className="w-4.5 h-4.5 text-cyan-400" style={{ width: 18, height: 18 }} />
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-slate-100">ARIA Copilot</div>
-                          <div className="flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" />
-                            <span className="text-[11px] text-emerald-400 font-semibold">Online</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="space-y-1.5 text-[11px] font-mono">
-                        <div className="flex justify-between text-slate-300">
-                          <span className="text-slate-500">Endpoints</span>
-                          <span className="text-cyan-400 font-semibold">4,201</span>
-                        </div>
-                        <div className="flex justify-between text-slate-300">
-                          <span className="text-slate-500">Model</span>
-                          <span>ARIA v4.0</span>
-                        </div>
-                        <div className="flex justify-between text-slate-300">
-                          <span className="text-slate-500">Inference</span>
-                          <span className="text-emerald-400">38 ms</span>
-                        </div>
-                        <div className="flex justify-between text-slate-300">
-                          <span className="text-slate-500">Status</span>
-                          <span className="text-emerald-400">Nominal</span>
-                        </div>
-                      </div>
-                      <div className="bg-black/40 rounded-lg p-2.5 border border-white/5">
-                        <p className="text-[10px] text-cyan-300 font-mono leading-relaxed">
-                          <span className="text-slate-500">› </span>Monitoring Bengaluru city grid. No anomalies. Next patrol scan in 00:47.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <section className="night-hero mx-auto grid max-w-7xl items-center gap-8 px-6 py-14 lg:grid-cols-[1fr_1.05fr] lg:px-12 lg:py-24">
+          <div>
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-primary"><Leaf size={16} /> Civic services · Bengaluru</p>
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-7xl">
+              Cleaner streets.<br /><span className="night-title-accent">Better together.</span>
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Report a sanitation issue, view your recent reports, or open the city operations workspace.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href="/citizen/report" className="night-action inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold">Report an issue <ArrowRight size={17} /></Link>
+              <Link href="/dashboard" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Officer dashboard</Link>
             </div>
-          </motion.div>
+          </div>
+          <CollectionScene />
         </section>
-
         {/* Platform / Features Grid */}
         <section id="platform" className="py-24 px-6 md:px-12 border-t border-white/5 bg-black/20">
           <div className="max-w-7xl mx-auto">
@@ -397,7 +145,7 @@ export function Home() {
               ))}
             </div>
             <div className="mt-12 text-center">
-              <Link href="/dashboard" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]">
+              <Link href="/dashboard" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all night-action">
                 Explore All Solutions <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
@@ -537,7 +285,7 @@ function FeatureCard({ icon: Icon, title, description, color }: { icon: any, tit
   };
   return (
     <div className="glass-panel p-8 rounded-2xl border border-white/5 hover:bg-white/[0.03] transition-colors group cursor-default">
-      <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-6", colorMap[color])}>
+      <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-6 night-icon", colorMap[color])}>
         <Icon className="w-6 h-6" />
       </div>
       <h3 className="text-xl font-semibold mb-3 group-hover:text-white text-slate-200 transition-colors">{title}</h3>

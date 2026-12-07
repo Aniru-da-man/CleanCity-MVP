@@ -146,8 +146,8 @@ export function Sidebar() {
       <aside className="hidden h-screen w-60 shrink-0 flex-col border-r border-white/5 bg-sidebar/70 backdrop-blur-xl md:flex">
         <div className="p-5">
           <Link href="/" title="CleanCity AI" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_20px_rgba(6,182,212,0.18)]">
-              <Leaf className="h-5 w-5 text-white" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl night-icon">
+              <Leaf className="h-5 w-5" />
             </div>
             <div>
               <h1 className="text-base font-bold tracking-tight text-foreground">CleanCity AI</h1>
@@ -194,7 +194,7 @@ export function Sidebar() {
         </div>
       </aside>
 
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c1322]/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl md:hidden">
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-card/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl md:hidden">
         <div className={cn("mx-auto grid max-w-lg", primaryItems.length > 4 ? "grid-cols-5" : primaryItems.length === 4 ? "grid-cols-4" : "grid-cols-3")}>
           {primaryItems.slice(0, 4).map((item) => <NavLink key={item.href} item={item} mobile onNavigate={() => setMobileMenuOpen(false)} />)}
           {!isCitizen && <button
@@ -209,7 +209,7 @@ export function Sidebar() {
           </button>}
         </div>
         {mobileMenuOpen && !isCitizen && (
-          <div className="absolute bottom-[calc(100%+0.5rem)] left-3 right-3 rounded-2xl border border-white/10 bg-[#111a2b] p-3 shadow-2xl">
+          <div className="absolute bottom-[calc(100%+0.5rem)] left-3 right-3 rounded-2xl border border-white/10 bg-popover p-3 shadow-2xl">
             <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">All pages</p>
             <div className="grid grid-cols-2 gap-1">
               {mobileMoreItems.map((item) => (
